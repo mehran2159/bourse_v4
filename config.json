@@ -1,0 +1,127 @@
+{
+  "default_symbol": "خودرو",
+  "telegram": {
+    "bot_token": "",
+    "chat_id": ""
+  },
+  "paths": {
+    "db": "data/bourse.db",
+    "cache": "cache",
+    "log": "logs",
+    "excel": "reports"
+  },
+  "fetch": {
+    "retries": 3,
+    "backoff_seconds": [2, 5, 10],
+    "timeout_seconds": 25,
+    "use_same_day_cache_hours": 12
+  },
+  "market": {
+    "start_date": "1400-01-01",
+    "min_avg_value_billion_rial": 3,
+    "min_days_of_data": 200,
+    "queue_threshold_pct": 4.8,
+    "queue_vol_ratio_max": 0.8
+  },
+  "params": {
+    "FEE_BUY": 0.0045,
+    "FEE_SELL": 0.0095,
+    "STOP": 0.1,
+    "BUY_TH": 3,
+    "SELL_TH": -3,
+    "PB_NEAR": 0.03,
+    "PB_RSI_MAX": 55,
+    "PB_STOP_DAYS": 5,
+    "PB_MAX_RISK": 0.12,
+    "PB_RR": 2.0,
+    "PB_WEEKLY_FILTER": true,
+    "WK_MA": 20,
+    "ZONE_PIVOT_W": 7,
+    "ZONE_TOL": 0.015,
+    "ZONE_MIN_TOUCH": 2,
+    "ZONE_LOOKBACK": 250,
+    "ZONES_PER_SIDE": 3,
+    "ZONE_MAX_DIST": 0.35,
+    "WZONE_PIVOT_W": 3,
+    "WZONE_TOL": 0.025,
+    "WZONE_LOOKBACK": 156,
+    "PATTERN_H": 5,
+    "ADX_TH": 25,
+    "STOCH_RSI_MAX": 20,
+    "STOCH_RSI_MIN": 80
+  },
+  "patterns": {
+    "enabled": [
+      "eng_bull", "eng_bear", "hammer", "shoot", "mstar", "estar",
+      "pierce", "dark", "harami_bull", "harami_bear",
+      "soldiers", "crows", "tweezer_bull", "tweezer_bear", "doji",
+      "marubozu_bull", "marubozu_bear", "spinning_top"
+    ],
+    "colors": {
+      "eng_bull": "#2e7d32", "eng_bear": "#c62828", "hammer": "#1b5e20", "shoot": "#b71c1c",
+      "mstar": "#43a047", "estar": "#e53935", "pierce": "#388e3c", "dark": "#d32f2f",
+      "harami_bull": "#66bb6a", "harami_bear": "#ef5350", "soldiers": "#4caf50",
+      "crows": "#f44336", "tweezer_bull": "#00796b", "tweezer_bear": "#bf360c", "doji": "#757575",
+      "marubozu_bull": "#00695c", "marubozu_bear": "#b71c1c", "spinning_top": "#9e9e9e"
+    }
+  },
+  "strategies": {
+    "A": { "enabled": false },
+    "B": { "enabled": false },
+    "C": { "enabled": false },
+    "D": { "enabled": true },
+    "E": { "enabled": true },
+    "F": { "enabled": true }
+  },
+  "scanner": {
+    "source": "LIST",
+    "watchlist": [
+      "خودرو", "خساپا", "شستا", "فولاد", "فملی", "وبملت", "وتجارت",
+      "شپنا", "شبندر", "کگل", "وبصادر", "شپدیس", "فارس", "ذوب", "تاپیکو", "اخابر"
+    ],
+    "all_limit": 0,
+    "sleep_between_symbols_seconds": 0.5,
+    "save_excel": true
+  },
+  "live": {
+    "schedule_time_local": "19:15",
+    "timezone": "Asia/Tehran",
+    "market_days_weekday": [5, 6, 0, 1, 2],
+    "notify_watch": true,
+    "notify_exits": true
+  },
+  "chart": {
+    "candles": true,
+    "show_days": 250,
+    "forecast_days": 30,
+    "trend_days": 120,
+    "fib_days": 120,
+    "show_zones": true,
+    "show_patterns": true,
+    "pattern_cloud": true,
+    "pattern_label_lang": "fa",
+    "pattern_tiers": {
+      "always_cloud": ["eng_bull", "eng_bear", "mstar", "estar", "hammer", "shoot", "soldiers", "crows"],
+      "zone_only_cloud": ["pierce", "dark", "harami_bull", "harami_bear", "tweezer_bull", "tweezer_bear"],
+      "detect_only": ["doji", "marubozu_bull", "marubozu_bear", "spinning_top"]
+    },
+    "pattern_max_per_tier": 25,
+    "show_bb": true,
+    "show_vol": true,
+    "show_macd": true,
+    "show_score": true,
+    "show_fib": true,
+    "show_gaps": true,
+    "gap_min_pct": 1.0,
+    "gap_max": 6,
+    "auto_open_charts": false,
+    "auto_save_png": true,
+    "png_folder": "charts_out"
+  },
+  "symbol_categories": {
+    "gold_funds": ["طلا", "طلاامید", "عیار", "زر", "کهربا", "مثقال", "طلاکالا", "زرین"],
+    "silver_funds": ["نقره", "نقرهامید"],
+    "commodity_funds": ["کالا", "کالای", "کالاماندگار", "صنم"],
+    "index_funds": ["شاخص", "شاخصی"]
+  }
+}
